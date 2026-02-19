@@ -1,6 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Send, User, Mail, MessageSquare, Loader2 } from 'lucide-react';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Contact = () => {
   const ref = useRef(null);
@@ -27,15 +31,25 @@ const Contact = () => {
     setIsSubmitting(true);
     setStatus({ type: '', message: '' });
 
-    // Mock submission (will be replaced with actual API call)
-    setTimeout(() => {
+    try {
+      const response = await axios.post(`${API}/contact`, formData);
+      
+      if (response.data.success) {
+        setStatus({
+          type: 'success',
+          message: response.data.message
+        });
+        setFormData({ name: '', email: '', message: '' });
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
       setStatus({
-        type: 'success',
-        message: 'Thank you for reaching out! I\'ll get back to you soon.'
+        type: 'error',
+        message: error.response?.data?.detail || 'An error occurred. Please try again later.'
       });
-      setFormData({ name: '', email: '', message: '' });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   };
 
   return (
