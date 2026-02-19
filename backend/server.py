@@ -102,6 +102,51 @@ async def get_status_checks():
     
     return status_checks
 
+# Contact Form Endpoint
+@api_router.post("/contact", response_model=ContactSubmissionResponse)
+async def submit_contact_form(submission: ContactSubmissionCreate):
+    try:
+        # Create contact submission object
+        contact_data = ContactSubmission(
+            name=submission.name,
+            email=submission.email,
+            message=submission.message
+        )
+        
+        # Convert to dict and serialize datetime
+        doc = contact_data.model_dump()
+        doc['submitted_at'] = doc['submitted_at'].isoformat()
+        
+        # Insert into MongoDB
+        result = await db.contact_submissions.insert_one(doc)
+        
+        logger.info(f"Contact form submission received from {submission.email}")
+        
+        return ContactSubmissionResponse(
+            success=True,
+            message="Thank you for reaching out! I'll get back to you soon.",
+            submission_id=contact_data.id
+        )
+    
+    except Exception as e:
+        logger.error(f"Error processing contact form: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred while processing your submission. Please try again later."
+        )
+
+# Get all contact submissions (for admin use)
+@api_router.get("/contact/submissions", response_model=List[ContactSubmission])
+async def get_contact_submissions():
+    submissions = await db.contact_submissions.find({}, {"_id": 0}).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for submission in submissions:
+        if isinstance(submission['submitted_at'], str):
+            submission['submitted_at'] = datetime.fromisoformat(submission['submitted_at'])
+    
+    return submissions
+
 # Include the router in the main app
 app.include_router(api_router)
 
