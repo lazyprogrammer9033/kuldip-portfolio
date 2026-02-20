@@ -12,6 +12,24 @@ const Hero = () => {
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
   const scale = useTransform(scrollY, [0, 300], [1, 0.8]);
 
+  // Mouse tracking for status dot
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+  const [showBlast, setShowBlast] = useState(false);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+  };
+
+  const handleClick = () => {
+    setShowBlast(true);
+    setTimeout(() => setShowBlast(false), 1000);
+  };
+
   useEffect(() => {
     let index = 0;
     const timer = setInterval(() => {
