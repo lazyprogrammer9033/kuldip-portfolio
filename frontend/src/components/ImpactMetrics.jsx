@@ -34,7 +34,7 @@ const ImpactMetrics = () => {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <section className="relative py-32 bg-[#0a0a0f] overflow-hidden">
+    <section id="about" className="relative py-32 bg-[#0a0a0f] overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0">
         <motion.div 
