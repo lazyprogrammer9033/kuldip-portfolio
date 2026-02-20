@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Spline from '@splinetool/react-spline';
-import { ArrowRight, MapPin, Mail, Linkedin, Github, Sparkles } from 'lucide-react';
+import { ArrowRight, MapPin, Mail, Linkedin, Github } from 'lucide-react';
 import { personalInfo } from '../data/mockData';
 
 const Hero = () => {
