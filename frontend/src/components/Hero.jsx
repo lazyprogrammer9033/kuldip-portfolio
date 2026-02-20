@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Spline from '@splinetool/react-spline';
-import { ArrowRight, MapPin, Mail, Linkedin, Github } from 'lucide-react';
+import { ArrowRight, MapPin, Mail, Linkedin, Github, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/mockData';
 
 const Hero = () => {
   const [text, setText] = useState('');
   const fullText = personalInfo.tagline;
   const [isTypingComplete, setIsTypingComplete] = useState(false);
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const scale = useTransform(scrollY, [0, 300], [1, 0.8]);
 
   useEffect(() => {
     let index = 0;
@@ -25,41 +28,107 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#0a0a0f] via-[#0f1419] to-[#0a0a0f]">
-      {/* Background gradient effects */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0a0f] via-[#0f1825] to-[#0a0a0f]">
+      {/* Enhanced gradient orbs */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0]
+          }}
+          transition={{ 
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -top-1/4 -left-1/4 w-[600px] h-[600px] bg-gradient-to-r from-cyan-500/30 to-blue-500/30 rounded-full blur-3xl"
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            rotate: [0, -90, 0]
+          }}
+          transition={{ 
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -bottom-1/4 -right-1/4 w-[700px] h-[700px] bg-gradient-to-l from-blue-600/30 to-cyan-400/30 rounded-full blur-3xl"
+        />
+        <motion.div 
+          animate={{ 
+            x: [0, 100, 0],
+            y: [0, -100, 0]
+          }}
+          transition={{ 
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-2xl"
+        />
       </div>
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      {/* Grid overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.03)_1px,transparent_1px)] bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
+
+      <motion.div 
+        style={{ opacity, scale }}
+        className="container mx-auto px-6 py-20 relative z-10"
+      >
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            {/* Profile Image */}
+            {/* Floating badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 backdrop-blur-sm"
+            >
+              <Sparkles size={16} className="text-cyan-400" />
+              <span className="text-sm text-cyan-400 font-medium">Available for opportunities</span>
+            </motion.div>
+
+            {/* Profile Image - Enhanced */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative w-32 h-32 mb-6"
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="relative w-40 h-40"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-lg opacity-50 animate-pulse"></div>
+              <motion.div 
+                animate={{ 
+                  rotate: 360,
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{ 
+                  rotate: { duration: 20, repeat: Infinity, ease: "linear" },
+                  scale: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+                }}
+                className="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 rounded-full blur-xl opacity-60"
+              />
               <img
                 src={personalInfo.headshot}
                 alt={personalInfo.name}
-                className="relative w-full h-full rounded-full object-cover border-2 border-cyan-500/50"
+                className="relative w-full h-full rounded-full object-cover border-4 border-cyan-500/30 shadow-2xl shadow-cyan-500/20"
+              />
+              <motion.div
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full border-4 border-[#0a0a0f]"
               />
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
               className="flex items-center gap-2 text-cyan-400"
             >
               <MapPin size={18} />
@@ -69,8 +138,8 @@ const Hero = () => {
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-6xl lg:text-7xl font-bold text-white leading-tight"
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="text-6xl lg:text-8xl font-bold text-white leading-tight"
             >
               {personalInfo.name}
             </motion.h1>
@@ -78,80 +147,91 @@ const Hero = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-xl lg:text-2xl font-medium bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent"
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-500 bg-clip-text text-transparent"
             >
               {personalInfo.role}
             </motion.div>
 
-            {/* Typing Animation */}
-            <motion.p
+            {/* Typing Animation - Enhanced */}
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="text-lg text-gray-300 leading-relaxed min-h-[60px]"
-            >
-              {text}
-              {!isTypingComplete && (
-                <span className="inline-block w-0.5 h-6 bg-cyan-400 ml-1 animate-pulse"></span>
-              )}
-            </motion.p>
-
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="flex gap-4"
+              className="relative"
             >
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 group"
-              >
-                <Mail size={20} className="text-gray-400 group-hover:text-cyan-400 transition-colors" />
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 group"
-              >
-                <Linkedin size={20} className="text-gray-400 group-hover:text-cyan-400 transition-colors" />
-              </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 group"
-              >
-                <Github size={20} className="text-gray-400 group-hover:text-cyan-400 transition-colors" />
-              </a>
+              <p className="text-xl text-gray-300 leading-relaxed min-h-[80px] font-light">
+                {text}
+                {!isTypingComplete && (
+                  <motion.span 
+                    animate={{ opacity: [1, 0, 1] }}
+                    transition={{ duration: 0.8, repeat: Infinity }}
+                    className="inline-block w-0.5 h-7 bg-cyan-400 ml-1"
+                  />
+                )}
+              </p>
             </motion.div>
 
-            {/* CTA Buttons */}
+            {/* Social Links - Enhanced */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
+              className="flex gap-4"
+            >
+              {[
+                { icon: Mail, href: `mailto:${personalInfo.email}`, label: 'Email' },
+                { icon: Linkedin, href: personalInfo.linkedin, label: 'LinkedIn' },
+                { icon: Github, href: personalInfo.github, label: 'GitHub' }
+              ].map((social, index) => (
+                <motion.a
+                  key={index}
+                  href={social.href}
+                  target={social.label !== 'Email' ? '_blank' : undefined}
+                  rel={social.label !== 'Email' ? 'noopener noreferrer' : undefined}
+                  whileHover={{ scale: 1.1, y: -5 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative group p-4 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 backdrop-blur-sm"
+                >
+                  <social.icon size={22} className="text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/10 group-hover:to-blue-500/10 rounded-xl transition-all duration-300" />
+                </motion.a>
+              ))}
+            </motion.div>
+
+            {/* CTA Buttons - Enhanced */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
               className="flex flex-wrap gap-4 pt-4"
             >
-              <a
+              <motion.a
                 href="#contact"
-                className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg font-semibold text-white hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center gap-2 hover:scale-105"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative px-8 py-4 rounded-xl font-semibold text-white overflow-hidden"
               >
-                Get In Touch
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-600" />
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="relative flex items-center gap-2">
+                  Get In Touch
+                  <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                </span>
+              </motion.a>
+              <motion.a
                 href="#experience"
-                className="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-lg font-semibold text-white border border-white/10 hover:border-cyan-500/50 transition-all duration-300"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-8 py-4 rounded-xl font-semibold text-white border-2 border-white/10 hover:border-cyan-500/50 backdrop-blur-sm transition-all duration-300 relative group overflow-hidden"
               >
-                View Experience
-              </a>
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/10 group-hover:to-blue-500/10 transition-all duration-300" />
+                <span className="relative">View Experience</span>
+              </motion.a>
             </motion.div>
           </motion.div>
 
-          {/* Right - Spline 3D */}
+          {/* Right - Spline 3D - Enhanced */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -159,6 +239,7 @@ const Hero = () => {
             className="hidden lg:block relative"
           >
             <div className="relative w-full h-[700px] overflow-visible">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl" />
               <Spline
                 scene="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode"
                 style={{ width: '100%', height: '100%' }}
@@ -166,17 +247,23 @@ const Hero = () => {
             </div>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Scroll Indicator */}
+      {/* Enhanced Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1, repeat: Infinity, repeatType: 'reverse' }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        transition={{ duration: 0.6, delay: 1.2, repeat: Infinity, repeatType: 'reverse', repeatDelay: 1 }}
+        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
       >
-        <div className="w-6 h-10 border-2 border-cyan-500/50 rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-cyan-500 rounded-full"></div>
+        <div className="relative">
+          <div className="w-6 h-10 border-2 border-cyan-500/50 rounded-full flex items-start justify-center p-2">
+            <motion.div
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-1.5 h-3 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full"
+            />
+          </div>
         </div>
       </motion.div>
     </section>
