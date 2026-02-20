@@ -6,9 +6,9 @@ export const personalInfo = {
   location: "Canada",
   tagline: "Empowering the next generation with AI education while leading enterprise IT transformation",
   headshot: "https://customer-assets.emergentagent.com/job_founder-ai-hub/artifacts/k22ydmr6_1762996483716.jpeg",
-  email: "kuldip@aischoolforkids.ca",
-  linkedin: "https://linkedin.com/in/kuldippatel",
-  github: "https://github.com/kuldippatel"
+  email: "lazyprogrammer9033@gmail.com",
+  linkedin: "https://linkedin.com/in/kuldip9033",
+  github: "https://github.com/lazyprogrammer9033"
 };
 
 export const impactMetrics = [
