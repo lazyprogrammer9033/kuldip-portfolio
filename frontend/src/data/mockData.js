@@ -21,17 +21,17 @@ export const impactMetrics = [
   },
   {
     id: 2,
-    value: 500,
+    value: 50,
     suffix: "+",
     label: "Students Taught",
     description: "AI Education for Kids"
   },
   {
     id: 3,
-    value: 50,
+    value: 10,
     suffix: "+",
     label: "Projects Delivered",
-    description: "IT Automation & Cloud Solutions"
+    description: "AI & IT Solutions"
   },
   {
     id: 4,
