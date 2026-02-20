@@ -109,16 +109,16 @@ export const education = [
   {
     id: 1,
     degree: "Bachelor of Computer Engineering",
-    institution: "University",
+    institution: "VGEC, Ahmedabad",
     period: "2013 - 2017",
-    description: "Specialized in Computer Engineering with focus on systems and software development"
+    description: "Comprehensive computer engineering education with focus on software development and systems"
   },
   {
     id: 2,
     degree: "Data Analytics Certificate",
     institution: "McMaster University",
     period: "2019",
-    description: "Advanced data analytics and statistical modeling techniques"
+    description: "Advanced data analytics techniques and statistical modeling"
   }
 ];
 
