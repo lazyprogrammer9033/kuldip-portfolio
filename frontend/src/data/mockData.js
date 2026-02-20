@@ -46,47 +46,47 @@ export const experiences = [
   {
     id: 1,
     company: "Walmart Canada",
-    role: "IT Operations Lead",
+    role: "Technology Support II Team Lead",
     period: "2020 - Present",
     location: "Toronto, Canada",
-    description: "Leading enterprise IT operations, automation initiatives, and cloud infrastructure management for one of Canada's largest retailers.",
+    description: "Leading L1 team and serving as L2 expert, resolving complex IT issues while driving innovation through AI-powered solutions.",
     achievements: [
-      "Implemented Azure-based automation reducing manual tasks by 60%",
-      "Led team of 12+ IT professionals managing critical infrastructure",
-      "Deployed ServiceNow ITSM improving incident resolution time by 45%",
-      "Architected Python-based monitoring solutions for 24/7 operations"
+      "Lead L1 team + L2 expert resolving complex IT issues",
+      "Built AI helpdesk chatbot improving efficiency",
+      "Managed AirWatch mobile platform + escalations",
+      "Led hardware lifecycle & tech deployments"
     ],
-    technologies: ["Azure", "ServiceNow", "Python", "Automation", "ITSM"]
+    technologies: ["AI Chatbot", "AirWatch", "IT Support", "Team Leadership", "Hardware Management"]
   },
   {
     id: 2,
     company: "AI School For Kids",
-    role: "Founder & AI Educator",
+    role: "Founder & CEO",
     period: "2021 - Present",
     location: "Canada",
-    description: "Founded educational platform teaching AI fundamentals to children aged 8-16, making complex technology accessible and engaging.",
+    description: "Founded educational platform teaching AI fundamentals to children aged 8-16, with a mission to reach 1000+ kids per year.",
     achievements: [
-      "Taught 500+ students AI basics, machine learning, and ethics",
-      "Developed custom curriculum for different age groups",
-      "Built partnerships with 15+ schools across Canada",
-      "Created interactive AI projects for hands-on learning"
+      "Taught 50+ students AI basics and fundamentals",
+      "Built comprehensive AI programs for ages 8-16",
+      "Delivered interactive workshops & hands-on projects",
+      "Mission: Scale to reach 1000+ kids per year"
     ],
-    technologies: ["AI Education", "Python", "Machine Learning", "Curriculum Design"]
+    technologies: ["AI Education", "Python", "Machine Learning", "Curriculum Design", "Teaching"]
   },
   {
     id: 3,
     company: "MUFG Bank",
-    role: "IT Infrastructure Specialist",
+    role: "IT Support Specialist",
     period: "2017 - 2020",
     location: "Toronto, Canada",
-    description: "Managed critical banking infrastructure and led automation projects for financial services operations.",
+    description: "Provided comprehensive IT support including Azure, O365, and specialized financial platforms with focus on automation.",
     achievements: [
-      "Maintained 99.9% uptime for critical banking systems",
-      "Automated deployment processes using Python & PowerShell",
-      "Implemented monitoring solutions for proactive issue detection",
-      "Collaborated with global teams across multiple time zones"
+      "Managed Azure, O365, AD, ServiceNow administration",
+      "L1/L2 support including Bloomberg & Reuters terminals",
+      "Automated onboarding/offboarding processes using PowerShell & Python",
+      "Reporting & CMDB asset management"
     ],
-    technologies: ["Banking IT", "Infrastructure", "Automation", "Monitoring"]
+    technologies: ["Azure", "O365", "ServiceNow", "PowerShell", "Python", "Active Directory"]
   }
 ];
 
