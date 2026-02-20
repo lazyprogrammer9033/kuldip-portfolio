@@ -62,7 +62,7 @@ export const experiences = [
     id: 2,
     company: "AI School For Kids",
     role: "Founder & CEO",
-    period: "2021 - Present",
+    period: "2025 - Present",
     location: "Canada",
     description: "Founded educational platform teaching AI fundamentals to children aged 8-16, with a mission to reach 1000+ kids per year.",
     achievements: [
