@@ -22,7 +22,7 @@ const Skills = () => {
   };
 
   return (
-    <section className="py-20 bg-[#0a0a0f] relative overflow-hidden">
+    <section id="skills" className="py-20 bg-[#0a0a0f] relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute top-1/3 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
