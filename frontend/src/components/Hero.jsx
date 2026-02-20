@@ -84,17 +84,6 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
             className="space-y-8"
           >
-            {/* Floating badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 backdrop-blur-sm"
-            >
-              <Sparkles size={16} className="text-cyan-400" />
-              <span className="text-sm text-cyan-400 font-medium">Available for opportunities</span>
-            </motion.div>
-
             {/* Profile Image - Enhanced */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
