@@ -108,6 +108,10 @@ const Hero = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="relative w-40 h-40"
+              onMouseMove={handleMouseMove}
+              onMouseEnter={() => setIsHovering(true)}
+              onMouseLeave={() => setIsHovering(false)}
+              onClick={handleClick}
             >
               <motion.div 
                 animate={{ 
@@ -125,11 +129,66 @@ const Hero = () => {
                 alt={personalInfo.name}
                 className="relative w-full h-full rounded-full object-cover border-4 border-cyan-500/30 shadow-2xl shadow-cyan-500/20"
               />
+              
+              {/* Interactive Status Dot with Magnetic Effect */}
               <motion.div
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full border-4 border-[#0a0a0f]"
-              />
+                animate={
+                  isHovering
+                    ? {
+                        x: (mousePosition.x - 140) * 0.3,
+                        y: (mousePosition.y - 140) * 0.3,
+                        scale: 1.3
+                      }
+                    : { x: 0, y: 0, scale: 1 }
+                }
+                transition={{ type: "spring", stiffness: 150, damping: 15 }}
+                className="absolute -bottom-2 -right-2 cursor-pointer"
+              >
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="relative w-8 h-8 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full border-4 border-[#0a0a0f]"
+                >
+                  {/* Pulsing ring */}
+                  <motion.div
+                    animate={{ scale: [1, 1.8, 1], opacity: [0.5, 0, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="absolute inset-0 bg-green-400 rounded-full"
+                  />
+                </motion.div>
+              </motion.div>
+
+              {/* Blast Effect */}
+              {showBlast && (
+                <div className="absolute inset-0 pointer-events-none">
+                  {[...Array(12)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ 
+                        x: 140, 
+                        y: 140,
+                        scale: 0,
+                        opacity: 1
+                      }}
+                      animate={{
+                        x: 140 + Math.cos((i * 30 * Math.PI) / 180) * 100,
+                        y: 140 + Math.sin((i * 30 * Math.PI) / 180) * 100,
+                        scale: [0, 1, 0],
+                        opacity: [1, 1, 0]
+                      }}
+                      transition={{ duration: 0.8, ease: "easeOut" }}
+                      className="absolute w-3 h-3 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full"
+                    />
+                  ))}
+                  {/* Center explosion */}
+                  <motion.div
+                    initial={{ scale: 0, opacity: 1 }}
+                    animate={{ scale: 3, opacity: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="absolute bottom-0 right-0 w-8 h-8 bg-gradient-to-r from-green-400 to-cyan-400 rounded-full blur-md"
+                  />
+                </div>
+              )}
             </motion.div>
 
             <motion.div
