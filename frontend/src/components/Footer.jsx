@@ -1,11 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Heart } from 'lucide-react';
+import { Mail, Linkedin, Github } from 'lucide-react';
 import { personalInfo } from '../data/mockData';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="bg-[#0a0a0f] border-t border-white/10 relative overflow-hidden">
       {/* Background Effects */}
@@ -74,12 +72,9 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
             <p className="text-gray-400 text-sm">
-              © {currentYear} {personalInfo.name}. All rights reserved.
-            </p>
-            <p className="text-gray-400 text-sm flex items-center gap-1">
-              Built with <Heart size={14} className="text-cyan-400 fill-cyan-400" /> using React & Framer Motion
+              {personalInfo.name}. All rights reserved.
             </p>
           </div>
         </div>
