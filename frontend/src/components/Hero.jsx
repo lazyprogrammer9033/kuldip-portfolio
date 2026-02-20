@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import Spline from '@splinetool/react-spline';
 import { ArrowRight, MapPin, Mail, Linkedin, Github } from 'lucide-react';
 import { personalInfo } from '../data/mockData';
+import InteractiveOverlay from './InteractiveOverlay';
 
 const Hero = () => {
   const [text, setText] = useState('');
