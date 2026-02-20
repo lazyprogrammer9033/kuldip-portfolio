@@ -108,17 +108,17 @@ export const skills = [
 export const education = [
   {
     id: 1,
-    degree: "Bachelor of Computer Science",
-    institution: "University of Toronto",
+    degree: "Bachelor of Computer Engineering",
+    institution: "University",
     period: "2013 - 2017",
-    description: "Specialized in Systems and Networks with focus on enterprise IT solutions"
+    description: "Specialized in Computer Engineering with focus on systems and software development"
   },
   {
     id: 2,
-    degree: "AI for Everyone",
-    institution: "deeplearning.ai",
-    period: "2020",
-    description: "Comprehensive AI fundamentals and practical applications"
+    degree: "Data Analytics Certificate",
+    institution: "McMaster University",
+    period: "2019",
+    description: "Advanced data analytics and statistical modeling techniques"
   }
 ];
 
