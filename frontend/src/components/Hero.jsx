@@ -298,72 +298,39 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right - Spline 3D - Enhanced with Mouse Interaction */}
+          {/* Right - Spline 3D with Interactive Overlay */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="hidden lg:block relative"
           >
-            <div className="relative w-full h-[700px] overflow-visible group cursor-pointer">
-              {/* Interactive glow that follows mouse */}
+            <div className="relative w-full h-[700px] overflow-visible group">
+              {/* Enhanced background glow */}
               <motion.div
-                className="absolute inset-0 pointer-events-none"
                 animate={{
-                  background: [
-                    'radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.2) 0%, transparent 50%)',
-                    'radial-gradient(circle at 60% 40%, rgba(59, 130, 246, 0.2) 0%, transparent 50%)',
-                    'radial-gradient(circle at 40% 60%, rgba(6, 182, 212, 0.2) 0%, transparent 50%)',
-                  ]
+                  scale: [1, 1.1, 1],
+                  opacity: [0.3, 0.5, 0.3]
                 }}
                 transition={{
-                  duration: 5,
+                  duration: 4,
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
+                className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl"
               />
               
-              {/* Enhanced background glow */}
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
-              
               {/* Spline Component */}
-              <div 
-                className="relative z-10 transition-transform duration-300 group-hover:scale-105"
-                style={{ width: '100%', height: '100%' }}
-              >
+              <div className="relative z-10" style={{ width: '100%', height: '100%' }}>
                 <Spline
                   scene="https://prod.spline.design/NbVmy6DPLhY-5Lvg/scene.splinecode"
                   style={{ width: '100%', height: '100%' }}
-                  onMouseDown={(e) => {
-                    // Add blast effect on click
-                    console.log('Spline clicked at:', e.clientX, e.clientY);
-                  }}
                 />
               </div>
               
-              {/* Particle effect overlay on hover */}
-              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                {[...Array(8)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-2 h-2 bg-cyan-400 rounded-full"
-                    style={{
-                      left: `${20 + i * 10}%`,
-                      top: `${30 + (i % 3) * 20}%`,
-                    }}
-                    animate={{
-                      y: [0, -20, 0],
-                      opacity: [0.3, 1, 0.3],
-                      scale: [1, 1.5, 1]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                      ease: "easeInOut"
-                    }}
-                  />
-                ))}
+              {/* Interactive Particle Overlay */}
+              <div className="absolute inset-0 z-20 pointer-events-auto">
+                <InteractiveOverlay />
               </div>
             </div>
           </motion.div>
