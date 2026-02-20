@@ -125,44 +125,44 @@ export const education = [
 export const certifications = [
   {
     id: 1,
-    name: "Microsoft Azure Administrator",
-    issuer: "Microsoft",
-    year: "2022",
-    icon: "cloud"
+    name: "AI for Everyone",
+    issuer: "deeplearning.ai",
+    year: "2020",
+    icon: "brain"
   },
   {
     id: 2,
-    name: "ServiceNow System Administrator",
-    issuer: "ServiceNow",
+    name: "Python Programming",
+    issuer: "Google",
     year: "2021",
-    icon: "settings"
-  },
-  {
-    id: 3,
-    name: "Python for Data Science",
-    issuer: "IBM",
-    year: "2020",
     icon: "code"
   },
   {
-    id: 4,
-    name: "ITIL Foundation",
-    issuer: "Axelos",
-    year: "2019",
-    icon: "award"
-  },
-  {
-    id: 5,
+    id: 3,
     name: "AI Fundamentals",
     issuer: "Google",
     year: "2021",
     icon: "brain"
   },
   {
-    id: 6,
-    name: "Leadership & Team Management",
-    issuer: "LinkedIn Learning",
+    id: 4,
+    name: "ServiceNow Administrator",
+    issuer: "ServiceNow",
+    year: "2019",
+    icon: "settings"
+  },
+  {
+    id: 5,
+    name: "Azure Fundamentals",
+    issuer: "Microsoft",
     year: "2020",
-    icon: "users"
+    icon: "cloud"
+  },
+  {
+    id: 6,
+    name: "ITIL Foundation",
+    issuer: "Axelos",
+    year: "2019",
+    icon: "award"
   }
 ];
