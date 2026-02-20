@@ -47,7 +47,7 @@ export const experiences = [
     id: 1,
     company: "Walmart Canada",
     role: "Technology Support II Team Lead",
-    period: "2020 - Present",
+    period: "2023 - Present",
     location: "Toronto, Canada",
     description: "Leading L1 team and serving as L2 expert, resolving complex IT issues while driving innovation through AI-powered solutions.",
     achievements: [
@@ -77,7 +77,7 @@ export const experiences = [
     id: 3,
     company: "MUFG Bank",
     role: "IT Support Specialist",
-    period: "2017 - 2020",
+    period: "2022 - 2023",
     location: "Toronto, Canada",
     description: "Provided comprehensive IT support including Azure, O365, and specialized financial platforms with focus on automation.",
     achievements: [
