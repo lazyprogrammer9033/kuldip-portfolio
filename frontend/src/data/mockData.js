@@ -127,42 +127,21 @@ export const certifications = [
     id: 1,
     name: "AI for Everyone",
     issuer: "deeplearning.ai",
-    year: "2020",
+    year: "2024",
     icon: "brain"
   },
   {
     id: 2,
     name: "Python Programming",
     issuer: "Google",
-    year: "2021",
+    year: "2023",
     icon: "code"
   },
   {
     id: 3,
     name: "AI Fundamentals",
     issuer: "Google",
-    year: "2021",
+    year: "2024",
     icon: "brain"
-  },
-  {
-    id: 4,
-    name: "ServiceNow Administrator",
-    issuer: "ServiceNow",
-    year: "2019",
-    icon: "settings"
-  },
-  {
-    id: 5,
-    name: "Azure Fundamentals",
-    issuer: "Microsoft",
-    year: "2020",
-    icon: "cloud"
-  },
-  {
-    id: 6,
-    name: "ITIL Foundation",
-    issuer: "Axelos",
-    year: "2019",
-    icon: "award"
   }
 ];
